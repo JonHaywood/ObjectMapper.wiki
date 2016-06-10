@@ -10,3 +10,13 @@ Some common type converters are already built for you. Look in the `ObjectMapper
 var dateTimeToString = new DateTimeToString("MM/dd/yyyy HH:mm:ss.fff");
 ObjectMapper.AddConverter(dateTimeToString);
 ```
+
+## Custom TypeConverters
+
+If you need to build your own type converter there are two ways. The first is for a simple use case where your code may just be a one-liner. In this case your type converter can just be a lambda:
+
+```cs
+Mapper.AddConverter<PersonAddress, string>(source => source.Address1 + ", " + source.Address2);
+```
+
+In the above example whenever a property of type "PersonAddress" was matched and the destination property was a string, then it would automatically get mapped using the above function.
