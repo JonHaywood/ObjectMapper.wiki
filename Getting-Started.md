@@ -30,3 +30,4 @@ IObjectMapperInstance mapper = new ObjectMapperInstance();
 var destination = mapper.Map<MyObject>(source);
 ```
 
+
