@@ -21,3 +21,12 @@ At this time dynamic objects are not supported. Anonymous objects are however an
 var source = new {Name = "Test"};
 var destination = ObjectMapper.Map<Person>(personModel);
 ```
+
+## ObjectMapper Instances
+ObjectMapper can also be used as an individual instance. This may be preferable, for instance if you want to use dependency injection to pass in a particular ObjectMapper. All the calls to configure ObjectMapper are available on the instance as well.
+
+```cs
+IObjectMapperInstance mapper = new ObjectMapperInstance();
+var destination = mapper.Map<MyObject>(source);
+```
+
