@@ -20,3 +20,26 @@ Mapper.AddConverter<PersonAddress, string>(source => source.Address1 + ", " + so
 ```
 
 In the above example whenever a property of type "PersonAddress" was matched and the destination property was a string, then it would automatically get mapped using the above function.
+
+The second scenario is for when the type converter is a more complex. Perhaps you need to pass in arguments for how to configure the converter. The easiest way to do this is to extend the built in `TypeConverter` base class.
+
+```cs
+public class MyConverter : TypeConverter<MyClass, string>
+{
+    // maybe some complex configuration happens here
+    public MyConverter(...) { }
+
+    protected override string ConvertSource(MyClass source)
+    {
+        var resultStr = ...; // maybe some complex concatenation happens here
+        return resultStr;
+    }
+}
+```
+
+In the above example we've created a type converter that will map a property of type "MyClass" to a string. Of course the source and destination types can be anything you'd like and are just passed in as type arguments. The process to tell ObjectMapper to use that type converter is the same:
+
+```cs
+var myConverter = new MyConverter(...); 
+ObjectMapper.AddConverter(myConverter);
+```
