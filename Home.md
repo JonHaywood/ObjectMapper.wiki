@@ -1,5 +1,5 @@
 Welcome to the ObjectMapper wiki!
 
-* [Getting Started](./Getting Started)
-* [TypeConverters](./TypeConverters)
-* [Custom Maps](./Custom Maps)
+1. [Getting Started](./Getting Started)
+2. [TypeConverters](./TypeConverters)
+3. [Custom Maps](./Custom Maps)
