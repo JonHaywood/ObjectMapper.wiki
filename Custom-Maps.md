@@ -1,6 +1,6 @@
 Custom maps are different than [type converters](./TypeConverter) in that they let you have full control how one type is mapped to another. This is useful for more complex scenarios where you want to define precisely how an object is created and how it is mapped to.
 
-## Configuring a Custom Map
+## Configuring a Custom Map - Lambda
 
 Similar to a type converter a custom map can be configured in two ways. The first is a simple lambda function.
 
@@ -30,6 +30,8 @@ ObjectMapper.AddMap<PersonModel, PersonDto>((context, model) =>
 });
 ```
 Do not use another static `ObjectMapper.Map` within the custom map as it will result in an infinite loop. Instead use the mapping context.
+
+## Configuring a Custom Map - Class
 
 The second way to configure a custom map is to use a class. This is useful when it is not trivial to create the object or list it's mappings. Here's an example of a more complex scenario.
 
@@ -65,4 +67,10 @@ var personFactory = GetPersonFactory();
 var personCustomMap = new PersonCustomMap(personFactory); 
 
 ObjectMapper.AddMap(personCustomMap);
+```
+
+Or if you're custom map doesn't take any constructor arguments you can just call:
+
+```cs
+ObjectMapper.AddMap<PersonCustomMap>(); // if PersonCustomMap's constructor has no parameters
 ```
