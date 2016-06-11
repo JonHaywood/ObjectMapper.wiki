@@ -22,6 +22,21 @@ var source = new {Name = "Test"};
 var destination = ObjectMapper.Map<Person>(personModel);
 ```
 
+## Mapping Collections
+Mapping collections is as easy as mapping individual objects. Just tell ObjectMapper what type of element is in the source collection and the type of element in the destination collection. It will map an IEnumerable for you which you can manipulate as needed.
+
+```cs
+List<PersonModel> personModels = GetPersons();
+IEnumerable<PersonDto> personDtos = ObjectMapper.Map<PersonModel, PersonDto>(source);
+```
+
+If you have a collection which only implements `IEnumerable` and not `IEnumerable<T>` you can still call the same method and you only need to specify the destination type.
+
+```cs
+ArrayList personModels = GetPersons();
+IEnumerable<PersonDto> personDtos = ObjectMapper.Map<PersonDto>(source);
+```
+
 ## ObjectMapper Instances
 ObjectMapper can also be used as an individual instance. This may be preferable, for instance if you want to use dependency injection to pass in a particular ObjectMapper. All the calls to configure ObjectMapper are available on the instance as well.
 
